@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوی بهشت</title>
+<style>
+:root{--bg:#fff4e0;--card:#fff;--ink:#3b2a5a;--pri:#ff7a59;--ok:#2eb872;--bad:#e5484d;--soft:#ffe3d6;--line:#f3c9b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241b3a;--card:#352a52;--ink:#fff3e6;--soft:#4a3b6b;--line:#5d4c84;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:16px}
+h1{font-size:24px;margin:8px 0;text-align:center}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line);margin-top:12px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.bar{height:14px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .4s}
+.q{font-size:19px;line-height:2;margin:10px 0}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:17px;line-height:1.8;color:var(--ink);background:var(--soft);border:3px solid transparent;border-radius:16px;padding:12px 14px;margin:9px 0;cursor:pointer}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--pri)}
+.opt.ok{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);color:#fff;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.msg{min-height:30px;font-weight:bold;margin-top:6px;line-height:1.8}
+.btn{font:inherit;font-size:19px;font-weight:bold;background:var(--pri);color:#fff;border:0;border-radius:18px;padding:13px 26px;box-shadow:0 5px 0 #c9553a;cursor:pointer;display:block;margin:14px auto 0}
+.btn.alt{background:var(--ok);box-shadow:0 5px 0 #1c8a53}
+.btn:disabled{opacity:.45}
+.big{font-size:60px;text-align:center}
+.center{text-align:center}
+.stars{font-size:40px;text-align:center;letter-spacing:4px}
+.hide{display:none}
+.tag{display:inline-block;background:var(--soft);border-radius:14px;padding:3px 12px;font-size:14px;margin-bottom:4px}
+.row{display:flex;gap:10px}.row .opt{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fill{display:inline-block;min-width:80px;border-bottom:3px dashed var(--pri);text-align:center;color:var(--ok);font-weight:bold}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:3px solid transparent;border-radius:20px;padding:8px 14px;cursor:pointer}
+.chip.sel{border-color:var(--pri);background:var(--pri);color:#fff}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px}
+textarea{height:150px;line-height:1.8}
+.frame{border:4px dashed var(--pri);border-radius:20px;padding:14px;margin-top:12px;background:var(--soft)}
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;font-size:22px;border:0;border-radius:50%;width:44px;height:44px;background:var(--card);box-shadow:0 3px 0 var(--line);cursor:pointer}
+
+body{background:linear-gradient(160deg,#ffc2e0,#ffe39a 30%,#b8ecff 60%,#d2bfff 85%,#ffc2e0);background-size:300% 300%;animation:bgm 18s ease infinite;overflow-x:hidden}
+@keyframes bgm{50%{background-position:100% 100%}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(160deg,#3a1d5c,#1f3b73 40%,#0f5a6b 70%,#4a1d5c);background-size:300% 300%}}
+#bg{position:fixed;inset:0;perspective:700px;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;bottom:-80px;transform-style:preserve-3d;animation:fl linear infinite;opacity:.9;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2))}
+@keyframes fl{0%{transform:translate3d(0,0,0) rotateY(0) rotateX(15deg)}50%{transform:translate3d(30px,-60vh,120px) rotateY(360deg) rotateX(-15deg)}100%{transform:translate3d(-20px,-125vh,0) rotateY(720deg) rotateX(15deg)}}
+.app{position:relative;z-index:1}
+.card{box-shadow:0 6px 0 var(--line),0 18px 30px rgba(80,40,120,.25)}
+.big{animation:flip 4s ease-in-out infinite;text-shadow:0 8px 10px rgba(0,0,0,.2)}
+@keyframes flip{0%,55%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.scene{width:90px;height:90px;margin:20px auto 30px;perspective:500px}
+.cube{width:90px;height:90px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.cube b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;background:rgba(255,255,255,.55);border:2px solid #fff;border-radius:12px}
+.cube b:nth-child(1){transform:translateZ(45px)}.cube b:nth-child(2){transform:rotateY(90deg) translateZ(45px)}.cube b:nth-child(3){transform:rotateY(180deg) translateZ(45px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.btn{transition:transform .15s}.btn:active{transform:translateY(4px) scale(.97)}
+@media (prefers-reduced-motion:reduce){#bg span,.cube,.big,body{animation:none}}
+</style>
+</head>
+<body>
+<button id="mus" class="hide" aria-label="موسیقی">🎵</button>
+<div id="bg"></div>
+<div class="app" id="app"></div>
+<script>
+// معلم عزیز: اسامی دانش‌آموزان را اینجا ویرایش کنید
+var NAMES=["ابوالفضل فکور","آرمان نیک‌بخت","آرمین نیک‌بخت","محمد زاده‌دل","ابوالفضل آریان","لیانا حسینی","حنانه نوری","امیرعلی صفری","محمدکیان موسوی‌زاده","کیارش دبستانی","محمدحسین اسحاقی","سامیه عرب"];
+var TEACHER="خانم زهرا اسلامی‌راد";
+var Q=[
+{k:"mc",t:"شغل اویس چه بود و چه آرزویی داشت؟",o:["چوپان بود و آرزوی دیدار پیامبر را داشت","کشاورز بود و آرزوی سفر داشت","معلم بود و آرزوی ساختن مدرسه داشت"],a:0,e:"🐑",h:"اویس گوسفندان را به چرا می‌برد."},
+{k:"tf",t:"اویس مادر پیر و بیمارش را تنها گذاشت و به دیدار پیامبر رفت.",a:false,e:"🤔",h:"اویس مادرش را تنها نگذاشت!"},
+{k:"mc",t:"چرا رسیدن به آرزوی اویس سخت بود؟",o:["چون راه را بلد نبود","چون نمی‌توانست مادر پیر و بیمارش را تنها بگذارد","چون پول نداشت"],a:1,e:"👵",h:"به مادرش خیلی فکر می‌کرد."},
+{k:"fill",t:"اویس با مادرش ___ بود.",o:["مهربان","تندخو","بی‌توجه"],a:0,e:"💕",h:"اویس مادرش را خیلی دوست داشت."},
+{k:"mc",t:"رفتار اویس با مادرش چگونه بود؟",o:["بی‌توجه و تندخو","ساکت و دور از او","مهربان، خوش‌رفتار، با ادب و خوش‌قول"],a:2,e:"🌷",h:"اویس مادرش را خیلی دوست داشت."},
+{k:"order",t:"داستان اویس را به ترتیب مرتب کن (از اول تا آخر):",o:["اویس چوپان بود و آرزوی دیدار پیامبر را داشت","نتوانست مادر بیمارش را تنها بگذارد","به قولش عمل کرد و بدون دیدن پیامبر برگشت","پیامبر فرمودند: بوی بهشت را احساس می‌کنم"],e:"🧩",h:"اول شغل و آرزوی اویس را فکر کن."},
+{k:"mc",t:"وقتی اویس فهمید پیامبر از شهر رفته و معلوم نیست کی برمی‌گردد، چه کرد؟",o:["به قولی که به مادرش داده بود عمل کرد و بدون دیدن پیامبر به خانه برگشت","قولش را فراموش کرد و ماند","مادرش را ول کرد و دنبال پیامبر رفت"],a:0,e:"🏡",h:"او به مادرش قول داده بود زود برگردد."},
+{k:"tf",t:"پیامبر بعد از برگشت به خانه فرمودند: «بوی بهشت را احساس می‌کنم.»",a:true,e:"🌸",h:"بوی یک جای بسیار زیبا و آسمانی!"},
+{k:"mc",t:"«وَقُل لَهُما قَولاً کَریماً» یعنی چه؟",o:["با پدر و مادر خود به خوبی سخن بگو","هر کاری دوست داری بکن","ساکت بنشین"],a:0,e:"🗣️",h:"این آیه درباره‌ی احترام به پدر و مادر است."},
+{k:"match",t:"هر مورد را به جواب درستش وصل کن:",p:[["شغل اویس","چوپان"],["آرزوی اویس","دیدار پیامبر"],["بهشت کجاست؟","زیر پای مادران"],["معنی «قولاً کریماً»","سخن خوب گفتن"]],e:"🔗",h:"جواب‌ها را در درس پیدا کن."},
+{k:"mc",t:"کدام حدیث پیامبر (ص) درباره‌ی مادر است؟",o:["بهشت بالای کوه‌هاست","بهشت زیر پای مادران است","بهشت پشت دیوار است"],a:1,e:"👣",h:"جای بهشت پایین است، نه بالا!"},
+{k:"fill",t:"با پدر و مادر خود به ___ سخن بگو.",o:["خوبی","تندی","بی‌ادبی"],a:0,e:"✍️",h:"قولاً کریماً یعنی سخن خوب."},
+{k:"mc",t:"امروز به پدر و مادرت چند بار چشم گفتی؟ 😊",o:["۱ بار","۲ بار","۳ بار یا بیشتر"],a:-1,e:"👀",h:""}
+];
+var app=document.getElementById("app"),mus=document.getElementById("mus");
+var name="",i=0,score=0,tries=0,marks=[],AC=null,on=true,step=0,timer=null;
+function $(s){return document.querySelector(s)}
+function shuffle(a){return a.map(function(v){return [Math.random(),v]}).sort(function(x,y){return x[0]-y[0]}).map(function(p){return p[1]})}
+function btn(c,t,f){var b=document.createElement("button");b.className=c;b.textContent=t;b.onclick=f;return b}
+/* موسیقی */
+var M=[523,587,659,784,659,587,523,392,440,523,587,659,587,523,440,392];
+function tone(f,d,v,ty){if(!AC||!on)return;try{var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function startMusic(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){return}
+ mus.classList.remove("hide");if(timer)return;
+ timer=setInterval(function(){if(!on)return;tone(M[step%M.length],.5,.045);if(step%4==0)tone(M[step%M.length]/2,.9,.035,"sine");step++},380)}
+mus.onclick=function(){on=!on;mus.textContent=on?"🎵":"🔇"};
+function good(){tone(784,.15,.1);setTimeout(function(){tone(1047,.3,.1)},120)}
+function badS(){tone(200,.3,.08,"square")}
+/* صفحه اول */
+function welcome(){
+ var pick="";
+ app.innerHTML='<div class="card center"><div class="scene"><div class="cube"><b>🌸</b><b>⭐</b><b>🕊️</b><b>🌙</b><b>🐑</b><b>☁️</b></div></div><h1>آزمون بوی بهشت 🌸</h1><div class="frame"><div class="q">✨ اول اسم زیبایت را پیدا کن ✨</div><input id="s" placeholder="اسمت را اینجا بنویس…"><div class="chips" id="ch"></div><div id="own"></div></div><button class="btn" id="go" disabled>شروع بازی 🚀</button></div>';
+ var s=$("#s"),ch=$("#ch"),go=$("#go");
+ function setN(n){pick=n;go.disabled=!n;draw()}
+ function draw(){
+  ch.innerHTML="";var v=s.value.trim();
+  var L=NAMES.filter(function(n){return !v||n.indexOf(v)>-1});
+  L.forEach(function(n){ch.appendChild(btn("chip"+(n==pick?" sel":""),n,function(){setN(n)}))});
+  var own=$("#own");own.innerHTML="";
+  if(v&&!L.length){own.appendChild(btn("chip","اسمم نیست؛ «"+v+"» را انتخاب کن",function(){pick=v;go.disabled=false;own.innerHTML="<b>سلام "+v+" عزیز! 🌷</b>"}))}
+ }
+ s.oninput=function(){pick="";go.disabled=true;draw()};
+ go.onclick=function(){name=pick;startMusic();i=0;score=0;marks=[];show()};
+ draw();
+}
+/* سؤال‌ها */
+function show(){
+ var q=Q[i];tries=0;
+ app.innerHTML='<div class="top"><span>مرحله '+(i+1)+' از '+Q.length+'</span><span id="sc">⭐ '+score+'</span></div><div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="card"><div class="big">'+q.e+'</div><span class="tag">'+({mc:"چهارگزینه‌ای",tf:"درست یا نادرست",fill:"جای خالی",order:"مرتب‌سازی",match:"وصل کردن"})[q.k]+'</span><div class="q" id="qt"></div><div id="box"></div><div class="msg" id="msg"></div><button class="btn hide" id="next">'+(i==Q.length-1?"پایان 🏆":"بعدی ➡️")+'</button></div>';
+ var box=$("#box"),msg=$("#msg"),nx=$("#next"),done=false;
+ $("#qt").textContent=q.t;
+ function win(txt){done=true;score+=tries?.5:1;marks.push(tries?"🔸":"✅");good();msg.style.color="var(--ok)";msg.textContent=txt||(tries?"آفرین، درست شد! 👏":"عالی بود! ⭐");nx.classList.remove("hide");$("#sc").textContent="⭐ "+score}
+ function lose(b){tries++;badS();if(b){b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},500)}msg.style.color="var(--bad)";msg.textContent="نه، دوباره فکر کن 🤔 "+(q.h?"راهنما: "+q.h:"")}
+ if(q.k=="mc")shuffle(q.o.map(function(t,k){return k})).forEach(function(k){
+  box.appendChild(btn("opt",q.o[k],function(){if(done)return;if(q.a<0||k==q.a){this.classList.add("ok");win(q.a<0?"آفرین! 🌷 مهربانی با پدر و مادر دل پیامبر را شاد می‌کند.":"")}else{lose(this);this.disabled=true}}))});
+ if(q.k=="tf"){var r=document.createElement("div");r.className="row";[["درست ✅",true],["نادرست ❌",false]].forEach(function(p){r.appendChild(btn("opt",p[0],function(){if(done)return;if(p[1]==q.a){this.classList.add("ok");win()}else lose(this)}))});box.appendChild(r)}
+ if(q.k=="fill"){var parts=q.t.split("___"),qt=$("#qt");qt.innerHTML="";qt.appendChild(document.createTextNode(parts[0]));var f=document.createElement("span");f.className="fill";f.innerHTML="&nbsp;?&nbsp;";qt.appendChild(f);qt.appendChild(document.createTextNode(parts[1]));
+  var c=document.createElement("div");c.className="chips";shuffle(q.o.map(function(t,k){return k})).forEach(function(k){c.appendChild(btn("chip",q.o[k],function(){if(done)return;if(k==q.a){f.textContent=q.o[k];this.classList.add("sel");win()}else{lose();this.disabled=true;this.style.opacity=.4}}))});box.appendChild(c)}
+ if(q.k=="order"){var n=0;shuffle(q.o.map(function(t,k){return k})).forEach(function(k){box.appendChild(btn("opt",q.o[k],function(){if(done||this.classList.contains("ok"))return;if(k==n){n++;this.classList.add("ok");this.textContent=n+") "+q.o[k];if(n==q.o.length)win()}else lose(this)}))})}
+ if(q.k=="match"){var L=null,m=0,g=document.createElement("div");g.className="cols";var A=document.createElement("div"),B=document.createElement("div");
+  q.p.forEach(function(p,k){A.appendChild(btn("opt",p[0],function(){if(done||this.classList.contains("ok"))return;[].forEach.call(A.children,function(x){x.classList.remove("sel")});L={k:k,b:this};this.classList.add("sel")}))});
+  shuffle(q.p.map(function(p,k){return k})).forEach(function(k){B.appendChild(btn("opt",q.p[k][1],function(){if(done||this.classList.contains("ok")||!L){if(!L)msg.textContent="اول از ستون راست یکی را انتخاب کن 👉";return}
+   if(L.k==k){L.b.classList.remove("sel");L.b.classList.add("ok");this.classList.add("ok");L=null;m++;good();if(m==q.p.length)win()}else{lose(this)}}))});
+  g.appendChild(A);g.appendChild(B);box.appendChild(g)}
+ nx.onclick=function(){i++;i<Q.length?show():end()};
+}
+/* نتیجه */
+function end(){
+ var t=Q.length,p=score/t,s=p>=.8?3:p>=.55?2:1;
+ var title=s==3?"قهرمان مهربانی! 🏆":s==2?"آفرین، خیلی خوب بود! 🎉":"تلاش قشنگی بود! 💪";
+ var txt="سلام "+TEACHER+" 🌷\nمن "+name+" بازی «بوی بهشت» (درس هدیه‌های آسمانی) را تمام کردم.\nامتیاز من: "+score+" از "+t+" "+"⭐".repeat(s)+"\nنتیجهٔ مرحله‌ها: "+marks.join("")+"\n(✅ بار اول درست، 🔸 بار دوم درست)";
+ app.innerHTML='<div class="card center"><div class="stars">'+"⭐".repeat(s)+'</div><h1>'+title+'</h1><p class="q">'+name+' عزیز، امتیاز تو: '+score+' از '+t+'</p><p class="q">بهشت زیر پای مادران است. 🌸</p></div><div class="card"><div class="q">📤 نتیجه را برای معلمت بفرست:</div><textarea id="tx" readonly></textarea><button class="btn alt" id="sh">ارسال برای معلم 📤</button><button class="btn" id="cp">کپی متن 📋</button><div class="msg center" id="m2"></div></div><button class="btn" id="again">بازی دوباره 🔁</button>';
+ $("#tx").value=txt;
+ function copy(){var x=$("#tx");x.select();try{if(navigator.clipboard)navigator.clipboard.writeText(txt);else document.execCommand("copy")}catch(e){try{document.execCommand("copy")}catch(e2){}}$("#m2").textContent="کپی شد! حالا در پیام‌رسان برای معلمت بچسبان 👍"}
+ $("#cp").onclick=copy;
+ $("#sh").onclick=function(){if(navigator.share){navigator.share({text:txt}).catch(function(){})}else copy()};
+ $("#again").onclick=welcome;
+}
+
+(function(){var E=["🌸","⭐","☁️","🕊️","🌙","✨","🌷","🦋","💛","🎈"],bg=document.getElementById("bg");
+for(var k=0;k<16;k++){var e=document.createElement("span");e.textContent=E[k%E.length];e.style.left=(Math.random()*92)+"%";e.style.fontSize=(24+Math.random()*34)+"px";e.style.animationDuration=(14+Math.random()*14)+"s";e.style.animationDelay="-"+(Math.random()*20)+"s";bg.appendChild(e)}})();
+welcome();
+</script>
+</body>
+</html>
